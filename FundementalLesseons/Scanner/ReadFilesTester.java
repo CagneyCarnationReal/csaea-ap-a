@@ -9,6 +9,9 @@ public class ReadFilesTester {
         ReadFIles.printAllLines("grades.txt");
         System.out.println(ReadFIles.fileContains("lorem.txt", "ispum"));
         System.out.println(ReadFIles.fileContains("lorem.txt", "deadlock"));
-
+        System.out.println(ReadFIles.countLines("lorem.txt"));
+        System.out.println(ReadFIles.countTokensLongerThan("lorem.txt", 3));
     }
+    
 }
+
