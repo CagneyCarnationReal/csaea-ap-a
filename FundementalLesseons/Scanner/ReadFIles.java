@@ -92,14 +92,89 @@ public class ReadFIles {
 
     public static String topStudent(String filename) throws IOException{
         Scanner s = new Scanner(new File(filename));
-        int highest = 0;
-        String highestName = "null";
-        while (s.hasNext()){
-            if(s.nextInt() > highest) highest = s.nextInt();
-            
-
+        String best = "";
+        int max = Integer.MIN_VALUE; 
+        while (s.hasNext()) {
+            String name = s.next();
+            int score = s.nextInt();
+            if (score > max) {
+                max = score;
+                best = name;            
+            }
         }
+        s.close();
+        return best;
 
     }
 
+    public static void printRecords(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+
+        while (s.hasNext()) {
+            String line = s.nextLine(); // store the whole line as ONE String: "Ada 92"
+            String[] parts = line.split(" "); // split at each space {"Ada", "92"}
+
+            String name = parts[0];
+            int score = Integer.parseInt(parts[1]); //we need to parse it as an integer
+            System.out.println(name + " -> " + (score + 3) + " with curve"); 
+        }
+        s.close();
+    }
+
+    // read the file ONCE into an ArrayList; work with the list after that
+    // return an ArrayList of all the scores
+    public static ArrayList<Integer> readScores(String filename) throws IOException{
+
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<Integer> scores = new ArrayList<>();
+
+        while(s.hasNext()){
+            s.next();
+            scores.add(s.nextInt());
+
+        }
+        s.close();
+        System.out.println(scores);
+        return scores;
+
+    }
+
+    public static double scoresAvg(ArrayList<Integer> scores)throws IOException {
+        int sum = 0;
+
+        for (int score : scores) {
+            sum += score;
+        }
+        System.out.println("Average " + (double) sum / scores.size());
+        return (double) sum / scores.size();
+
+    }
+
+    public static ArrayList<String> passing(String filename, int cutoff) throws IOException { 
+       
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> passed = new ArrayList<>();
+       
+        while(s.hasNext()){
+            
+            String line = s.nextLine(); 
+            String[] parts = line.split(" "); 
+            String name = parts[0];
+            int score = Integer.parseInt(parts[1]);
+            
+            if (score > cutoff){
+                passed.add(name);
+            }
+
+        }
+        s.close();
+        System.out.println(passed);
+        return passed;
+    }        
+
+
 }
+
+
+
+
