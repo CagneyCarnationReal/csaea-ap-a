@@ -18,7 +18,17 @@ public class ReadFilesTester {
 
         ReadFIles.scoresAvg(scores);
     
+        
         ReadFIles.passing("grades.txt", 85 );
+        
+        //Challenge 4
+        System.out.println();
+        ReadFIles.recipetTotal("microcenter_receipt.txt");
+        
+        //Challenge 5
+        
+        System.out.println();
+        ReadFIles.deadParts("bench_test.txt","motor");
     }
     
 }

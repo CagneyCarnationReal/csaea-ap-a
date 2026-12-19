@@ -172,6 +172,59 @@ public class ReadFIles {
         return passed;
     }        
 
+    
+    //challenge 4
+    public static double recipetTotal(String filename) throws IOException{
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0;
+        
+        while (s.hasNext()) {
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+
+            
+            double price = Double.parseDouble(parts[1]);
+            total += price;
+
+
+            System.out.println(parts[0] + ": " +parts[1]);
+        }
+        s.close();
+        System.out.println("Total: " + total);
+        return total;
+    }
+
+    //Challenge 5
+
+    public static ArrayList<String> deadParts(String filename, String catagory) throws IOException{
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> brokenCatagory = new ArrayList<>();
+        
+        while (s.hasNext()){
+            
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+            
+            if(Boolean.parseBoolean(parts[2])){
+            System.out.println(parts[0] + " [" + catagory + "] OK");
+        
+            }
+            else{
+                System.out.println(parts[0]+ " ["   + catagory + "] DEAD");
+                if(parts[1].equals(catagory)){
+                    brokenCatagory.add(parts[0]);
+                }
+            }
+
+        }
+        s.close();
+        System.out.println();
+        System.out.println(brokenCatagory);
+        return brokenCatagory;
+    }
+
+
+
 
 }
 
